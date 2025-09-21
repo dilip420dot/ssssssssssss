@@ -1,0 +1,156 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+#define MAX_STUDENTS 100
+
+// Structure for Students
+struct Student {
+    char id[10];
+    char firstName[20];
+    char lastName[20];
+    char department[30];
+    int year;
+    float gpa;
+};
+
+int totalStudents = 0;
+struct Student students[MAX_STUDENTS];
+
+// Function Prototypes
+void dashboard();
+void addStudent();
+void viewStudents();
+void editStudent();
+void deleteStudent();
+void showMenu();
+
+int main() {
+    int choice;
+
+    // Show menu automatically when program starts
+    while (1) {
+        showMenu();
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: dashboard(); break;
+            case 2: viewStudents(); break;
+            case 3: addStudent(); break;
+            case 4: editStudent(); break;
+            case 5: deleteStudent(); break;
+            case 6:
+                printf("Exiting StudentHub... Goodbye!\n");
+                exit(0);
+            default: printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
+
+// Function to show main menu
+void showMenu() {
+    printf("\n===== StudentHub =====\n");
+    printf("1. Dashboard\n");
+    printf("2. View Students\n");
+    printf("3. Add Student\n");
+    printf("4. Edit Student\n");
+    printf("5. Delete Student\n");
+    printf("6. Exit\n");
+}
+
+// Dashboard
+void dashboard() {
+    printf("\n=== Dashboard ===\n");
+    printf("Total Students: %d\n", totalStudents);
+}
+
+// Add Student
+void addStudent() {
+    struct Student s;
+    printf("\n=== Add Student ===\n");
+    printf("First Name: ");
+    scanf("%s", s.firstName);
+    printf("Last Name: ");
+    scanf("%s", s.lastName);
+    printf("Department: ");
+    scanf("%s", s.department);
+    printf("Year: ");
+    scanf("%d", &s.year);
+    printf("GPA: ");
+    scanf("%f", &s.gpa);
+
+    sprintf(s.id, "STU%03d", totalStudents + 1);
+    students[totalStudents] = s;
+    totalStudents++;
+
+    printf("Student Added! ID = %s\n", s.id);
+}
+
+// View Students
+void viewStudents() {
+    printf("\n=== Student List ===\n");
+    if (totalStudents == 0) {
+        printf("No students available.\n");
+        return;
+    }
+    printf("ID\tName\t\tDepartment\tYear\tGPA\n");
+    printf("---------------------------------------------------\n");
+    for (int i = 0; i < totalStudents; i++) {
+        printf("%s\t%s %s\t%s\t%d\t%.2f\n",
+               students[i].id,
+               students[i].firstName,
+               students[i].lastName,
+               students[i].department,
+               students[i].year,
+               students[i].gpa);
+    }
+}
+
+// Edit Student
+void editStudent() {
+    char id[10];
+    printf("\nEnter Student ID to Edit: ");
+    scanf("%s", id);
+
+    for (int i = 0; i < totalStudents; i++) {
+        if (strcmp(students[i].id, id) == 0) {
+            printf("\nEditing Student %s:\n", id);
+            printf("New First Name: ");
+            scanf("%s", students[i].firstName);
+            printf("New Last Name: ");
+            scanf("%s", students[i].lastName);
+            printf("New Department: ");
+            scanf("%s", students[i].department);
+            printf("New Year: ");
+            scanf("%d", &students[i].year);
+            printf("New GPA: ");
+            scanf("%f", &students[i].gpa);
+            printf("Student Updated Successfully!\n");
+            return;
+        }
+    }
+    printf("Student with ID %s not found!\n", id);
+}
+
+// Delete Student
+void deleteStudent() {
+    char id[10];
+    printf("\nEnter Student ID to Delete: ");
+    scanf("%s", id);
+
+    for (int i = 0; i < totalStudents; i++) {
+        if (strcmp(students[i].id, id) == 0) {
+            // Shift array left
+            for (int j = i; j < totalStudents - 1; j++) {
+                students[j] = students[j + 1];
+            }
+            totalStudents--;
+            printf("Student with ID %s deleted successfully!\n", id);
+            return;
+        }
+    }
+    printf("Student with ID %s not found!\n", id);
+}
